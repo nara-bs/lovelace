@@ -1,0 +1,494 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap');
+
+  .lv-root {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--color-text-primary);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .lv-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+  }
+
+  .lv-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lv-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #B57A2F;
+  }
+
+  .lv-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    min-height: 280px;
+  }
+
+  .lv-header-left {
+    padding: 40px 32px;
+    border-right: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .lv-emblem {
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid #B57A2F;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+
+  .lv-emblem svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .lv-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 0 0 8px 0;
+    color: var(--color-text-primary);
+  }
+
+  .lv-subtitle {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #B57A2F;
+    margin: 0 0 20px 0;
+    font-weight: 500;
+  }
+
+  .lv-tagline {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    border-left: 2px solid #B57A2F;
+    padding-left: 12px;
+  }
+
+  .lv-header-right {
+    padding: 32px;
+    background: var(--color-background-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .lv-map-placeholder {
+    flex: 1;
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--color-background-primary);
+    min-height: 140px;
+  }
+
+  .lv-map-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+  }
+
+  .lv-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .lv-stat {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .lv-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: #B57A2F;
+    display: block;
+  }
+
+  .lv-stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .lv-nav {
+    display: flex;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    overflow-x: auto;
+  }
+
+  .lv-nav-item {
+    padding: 14px 24px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+
+  .lv-nav-item.active {
+    color: #B57A2F;
+    border-bottom-color: #B57A2F;
+  }
+
+  .lv-nav-item:hover {
+    color: var(--color-text-primary);
+  }
+
+  .lv-content {
+    padding: 32px;
+  }
+
+  .lv-section-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lv-section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--color-border-tertiary);
+  }
+
+  .lv-nations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .lv-nation-card {
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 14px;
+    background: var(--color-background-primary);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .lv-nation-card:hover {
+    border-color: #B57A2F;
+  }
+
+  .lv-nation-flag {
+    width: 32px;
+    height: 20px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    border: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .lv-nation-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0 0 2px 0;
+    color: var(--color-text-primary);
+  }
+
+  .lv-nation-lang {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--color-text-tertiary);
+  }
+
+  .lv-nation-status {
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-tertiary);
+    margin-top: 6px;
+  }
+
+  .lv-announcement {
+    border: 0.5px solid #B57A2F;
+    border-radius: var(--border-radius-md);
+    padding: 20px 24px;
+    background: var(--color-background-primary);
+    margin-top: 24px;
+  }
+
+  .lv-ann-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #B57A2F;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .lv-ann-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    font-style: italic;
+    margin: 0;
+  }
+
+  .lv-footer {
+    padding: 16px 32px;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .lv-footer-text {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+  }
+
+  .lv-footer-link {
+    font-size: 11px;
+    color: var(--color-text-tertiary);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>
+
+<div class="lv-root">
+  <div class="lv-topbar">
+    <div class="lv-topbar-left">
+      <div class="lv-dot"></div>
+      <span>Delegação Oficial · Semana do Conhecimento · Agosto de 2025</span>
+    </div>
+    <span>Continente de Lovelace</span>
+  </div>
+
+  <div class="lv-header">
+    <div class="lv-header-left">
+      <div>
+        <div class="lv-emblem">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12" stroke="#B57A2F" stroke-width="1"/>
+            <path d="M14 4 L14 24 M4 14 L24 14" stroke="#B57A2F" stroke-width="0.8"/>
+            <circle cx="14" cy="14" r="5" stroke="#B57A2F" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+            <circle cx="14" cy="14" r="2" fill="#B57A2F"/>
+          </svg>
+        </div>
+        <p class="lv-subtitle">União Lovelaciana · Est. Anno Domini ????</p>
+        <h1 class="lv-title">Portal Oficial do<br>Continente de Lovelace</h1>
+      </div>
+      <p class="lv-tagline">"[Lema da União a ser definido pelos alunos]"</p>
+    </div>
+
+    <div class="lv-header-right">
+      <div class="lv-map-placeholder">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="8" y="12" width="24" height="18" rx="2" stroke="var(--color-border-tertiary)" stroke-width="1"/>
+          <path d="M8 18 L32 18 M8 24 L32 24" stroke="var(--color-border-tertiary)" stroke-width="0.5"/>
+          <circle cx="17" cy="21" r="2" fill="var(--color-border-tertiary)"/>
+          <path d="M15 9 L20 6 L25 9" stroke="var(--color-border-tertiary)" stroke-width="0.8"/>
+        </svg>
+        <span class="lv-map-label">Mapa de Lovelace · em finalização</span>
+      </div>
+      <div class="lv-stats">
+        <div class="lv-stat">
+          <span class="lv-stat-num">19</span>
+          <span class="lv-stat-label">Nações</span>
+        </div>
+        <div class="lv-stat">
+          <span class="lv-stat-num">5</span>
+          <span class="lv-stat-label">Rios</span>
+        </div>
+        <div class="lv-stat">
+          <span class="lv-stat-num">1</span>
+          <span class="lv-stat-label">Mar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lv-nav">
+    <div class="lv-nav-item active">As Nações</div>
+    <div class="lv-nav-item">Relações Diplomáticas</div>
+    <div class="lv-nav-item">Arquivo Lovelaciano</div>
+    <div class="lv-nav-item">A União</div>
+  </div>
+
+  <div class="lv-content">
+    <div class="lv-section-label">Membros da União Lovelaciana</div>
+
+    <div class="lv-nations-grid">
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(135deg, #3776AB 50%, #FFD43B 50%);"></div>
+        <p class="lv-nation-name">Reino de Pythonia</p>
+        <span class="lv-nation-lang">python</span>
+        <p class="lv-nation-status">Reino soberano</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #1a1a2e 50%, #4B7BEC 50%);"></div>
+        <p class="lv-nation-name">Lunália</p>
+        <span class="lv-nation-lang">lua</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #E84142 33%, #fff 33%, #fff 66%, #E84142 66%);"></div>
+        <p class="lv-nation-name">Ilha de Java</p>
+        <span class="lv-nation-lang">java</span>
+        <p class="lv-nation-status">Ilha soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(135deg, #CE422B 50%, #1a1a1a 50%);"></div>
+        <p class="lv-nation-name">Rustsburgo</p>
+        <span class="lv-nation-lang">rust</span>
+        <p class="lv-nation-status">República</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to right, #8993BE 33%, #fff 33%, #fff 66%, #4F5B93 66%);"></div>
+        <p class="lv-nation-name">PHPéia</p>
+        <span class="lv-nation-lang">php</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: #2D6B9A;"></div>
+        <p class="lv-nation-name">Pawnquistão</p>
+        <span class="lv-nation-lang">pawn</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #00ACD7 50%, #fff 50%);"></div>
+        <p class="lv-nation-name">GOlândia</p>
+        <span class="lv-nation-lang">go</span>
+        <p class="lv-nation-status">República</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(135deg, #7F52FF 50%, #C06AF3 50%);"></div>
+        <p class="lv-nation-name">Território de Kotlin</p>
+        <span class="lv-nation-lang">kotlin</span>
+        <p class="lv-nation-status">Território cercado d'água</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #555 33%, #999 33%, #999 66%, #555 66%);"></div>
+        <p class="lv-nation-name">Czônia</p>
+        <span class="lv-nation-lang">c</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #003087 50%, #CE1126 50%);"></div>
+        <p class="lv-nation-name">Ilha de Pascal</p>
+        <span class="lv-nation-lang">pascal</span>
+        <p class="lv-nation-status">Ilha soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(135deg, #F05138 50%, #fff 50%);"></div>
+        <p class="lv-nation-name">Swiftium</p>
+        <span class="lv-nation-lang">swift</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to right, #FF6680 33%, #FFD966 33%, #FFD966 66%, #66CCFF 66%);"></div>
+        <p class="lv-nation-name">Scratchistão</p>
+        <span class="lv-nation-lang">scratch</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #E34C26 50%, #264DE4 50%);"></div>
+        <p class="lv-nation-name">HTMLália</p>
+        <span class="lv-nation-lang">html</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #005A9C 33%, #888 33%, #888 66%, #005A9C 66%);"></div>
+        <p class="lv-nation-name">Cobolvia</p>
+        <span class="lv-nation-lang">cobol</span>
+        <p class="lv-nation-status">República</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(to bottom, #009C3B 33%, #fff 33%, #fff 66%, #009C3B 66%); position: relative;"></div>
+        <p class="lv-nation-name">Portugol</p>
+        <span class="lv-nation-lang">portugol</span>
+        <p class="lv-nation-status">Nação soberana</p>
+      </div>
+      <div class="lv-nation-card">
+        <div class="lv-nation-flag" style="background: linear-gradient(135deg, #F7DF1E 50%, #323330 50%);"></div>
+        <p class="lv-nation-name">Ilha de JavaScript</p>
+        <span class="lv-nation-lang">javascript</span>
+        <p class="lv-nation-status">Ilha soberana</p>
+      </div>
+      <div class="lv-nation-card" style="opacity: 0.6;">
+        <div class="lv-nation-flag" style="background: repeating-linear-gradient(45deg, #444 0, #444 3px, #666 3px, #666 6px);"></div>
+        <p class="lv-nation-name">Ruínas de Flashein</p>
+        <span class="lv-nation-lang">adobe flash</span>
+        <p class="lv-nation-status">Território em ruínas</p>
+      </div>
+      <div class="lv-nation-card" style="border-style: dashed;">
+        <div class="lv-nation-flag" style="background: linear-gradient(to right, #c8a96e, #8B6914, #c8a96e);"></div>
+        <p class="lv-nation-name">Povo de MUMPS</p>
+        <span class="lv-nation-lang">mumps</span>
+        <p class="lv-nation-status">Povo nômade</p>
+      </div>
+      <div class="lv-nation-card" style="border-color: #8B0000; border-style: dashed;">
+        <div class="lv-nation-flag" style="background: #1a0000; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #8B0000; font-family: monospace;">LOL</div>
+        <p class="lv-nation-name">Culto de LOLCODE</p>
+        <span class="lv-nation-lang">lolcode</span>
+        <p class="lv-nation-status">Culto territorial</p>
+      </div>
+    </div>
+
+    <div class="lv-announcement">
+      <p class="lv-ann-label">Comunicado Oficial da União</p>
+      <p class="lv-ann-text">"O Continente de Lovelace, por muito tempo desconhecido ao mundo exterior, apresenta-se hoje em missão diplomática oficial. Que este portal seja o primeiro tratado entre nossas nações e os povos além do Mar de Ada."</p>
+    </div>
+  </div>
+
+  <div class="lv-footer">
+    <span class="lv-footer-text">Mar de Ada · Rios Turing, Stallman, Hejlsberg, Papert & Torvalds</span>
+    <span class="lv-footer-link">Sobre este projeto</span>
+  </div>
+</div>
